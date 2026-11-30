@@ -57,7 +57,7 @@ function score(sh,h){
 }
 function valid(hand,cs){
   var n=cs.length;
-  if(n===1)return val(cs[0])===Math.max.apply(0,hand.map(val));
+  if(n===1)return true;
   if(n===2)return cs[0].r===cs[1].r;
   if(n===3){var s=cs.slice().sort((a,b)=>a.r-b.r);return s.every(c=>c.s===s[0].s)&&s[1].r===s[0].r+1&&s[2].r===s[1].r+1}
   return false
@@ -110,8 +110,8 @@ function hostAct(pi,a){
 }
 /* ---------- Bots ---------- */
 function options(h){
-  var o=[],mx=Math.max.apply(0,h.map(val));
-  h.forEach(c=>{if(val(c)===mx)o.push([c])});
+  var o=[];
+  h.forEach(c=>o.push([c]));
   for(var i=0;i<h.length;i++)for(var j=i+1;j<h.length;j++){
     if(h[i].r===h[j].r)o.push([h[i],h[j]]);
     for(var k=j+1;k<h.length;k++){var t=[h[i],h[j],h[k]];if(valid(h,t))o.push(t)}
@@ -206,7 +206,7 @@ function render(){
   var hand=my.hand.slice().sort((x,y)=>x.r-y.r||x.s-y.s),t=total(hand),cs=hand.filter(c=>sel.indexOf(cid(c))>-1);
   if(V.phase==="play"){
     h+='<div class="row hand">'+hand.map(c=>cardH(c,'data-sel="'+cid(c)+'"',sel.indexOf(cid(c))>-1?"sel":"")).join("")+"</div>";
-    var m=!mine?"Waiting for "+esc(V.players[V.turn].name)+"…":!cs.length?"Select cards to throw, then tap the deck or a card on the table to draw.":valid(hand,cs)?"Valid throw. Now tap the deck or a card on the table.":"Not a valid throw: one highest card, a pair, or 3 in a row of one suit.";
+    var m=!mine?"Waiting for "+esc(V.players[V.turn].name)+"…":!cs.length?"Choose any single card, a pair, or a valid sequence. Higher-value throws are optional suggestions. Then tap the deck or a card on the table to draw.":valid(hand,cs)?"Valid throw. Now tap the deck or a card on the table.":"Not a valid throw: any single card, a pair, or 3 in a row of one suit.";
     h+='<p class="hint">Your total: <b>'+t+"</b>. "+m+"</p>"+(mine&&t<=5?'<button data-a="show">Call show</button>':"")
   }else{
     var r=V.result;
