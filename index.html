@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Century 2.1</title>
+<title>Century 2.1.2</title>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <link rel="stylesheet" href="style.css"></head>
 <body><nav style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px"><select aria-label="Table theme" onchange="document.body.dataset.theme=this.value"><option value="green">Green felt</option><option value="blue">Royal blue</option><option value="black">Black gold</option></select><select aria-label="Card back" onchange="document.body.dataset.back=this.value"><option value="red">Ruby back</option><option value="blue">Blue back</option><option value="gold">Gold back</option></select><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})">Fullscreen</button><label><input type="checkbox" onchange="document.body.classList.toggle('lowfx',this.checked)"> Reduced effects</label><a href="privacy.html">Privacy &amp; terms</a></nav><main id="app"></main><div id="toast" role="status"></div>
@@ -14,7 +14,7 @@
 <script src="lobby.js"></script>
 <script src="multiplayer.js"></script>
 <script src="reconnect.js"></script>
-<script src="network.js"></script>
+<script src="network.js?v=212"></script>
 <script src="cards.js"></script>
 <script src="voice.js"></script>
-<script src="chat.js"></script><script src="ui.js"></script></body></html>
+<script src="chat.js"></script><script src="ui.js?v=212"></script></body></html>
