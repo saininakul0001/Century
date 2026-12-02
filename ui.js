@@ -1,9 +1,9 @@
 function render(){
   drawChat();var h="",a=$("app");if(V)saveHistory();
-  if(!V&&connecting){a.innerHTML='<section><h2>Connecting to multiplayer…</h2><p>Please wait for the room server.</p><button data-a="cancelConnect">Cancel</button></section>';return}
+  if(!V&&connecting){a.innerHTML='<section><h2>Connecting to multiplayer…</h2><p>' +esc(networkStage)+'</p><p id="networkClock"></p><button data-a="cancelConnect">Cancel</button></section>';return}
   if(!V){
     var nm="";try{nm=localStorage.getItem("c-name")||""}catch(e){}
-    h='<h1>Century</h1><p class="hint">Keep your hand low. Custom end score; lowest score wins.</p>'+
+    h=(networkMessage?'<section role="alert"><b>Connection failed</b><p>'+esc(networkMessage)+'</p></section>':'')+'<h1>Century 2.1.2</h1><p class="hint">Keep your hand low. Custom end score; lowest score wins.</p>'+
     '<section><label for="nm">Your name</label><br><input id="nm" maxlength="14" value="'+esc(nm)+'" placeholder="Name"><label> Avatar <select id="avatar"><option>♠</option><option>♥</option><option>♦</option><option>♣</option><option>★</option></select></label></section>'+
     settings(normalize())+'<section><h3>Play vs computer</h3><div class="row"><label for="nb">Computers</label><select id="nb">'+[1,2,3,4,5,6,7,8,9].map(n=>"<option>"+n+"</option>").join("")+'</select><button data-a="solo">Start</button></div></section>'+
     '<section><h3>Play with friends (up to 10)</h3><div class="row"><button data-a="create">Create room</button></div>'+
@@ -44,7 +44,7 @@ function render(){
 }
 $("app").addEventListener("click",e=>{
   var b=e.target.closest("button");if(!b)return;var d=b.dataset;
-  if(d.a==="cancelConnect"){clearTimeout(networkTimeout);connecting=false;if(peer)peer.destroy();peer=null;render();return}
+  if(d.a==="cancelConnect"){cancelNetwork();return}
   if(d.a==="copyRoom"){copyRoom();return}
   if(d.a==="leave"){location.reload();return}
   if(!V){
@@ -67,5 +67,5 @@ $("app").addEventListener("click",e=>{
   if(d.a==="leave"){location.reload();return}
   if(d.a==="settings"){send({t:"settings",cfg:readCfg()});return}if(d.a)send({t:d.a})
 });
-setInterval(()=>{if(host&&G?.pause&&Date.now()>=G.pause.until){if(G.players.filter(p=>!p.offline).length<2){resolveOffline("endOffline");push()}else if(!G.pause.expired){G.pause.expired=true;push()}}let clock=$("reconnectClock");if(clock){let until=reconnectUntil||V?.pause?.until;clock.textContent=Math.max(0,Math.ceil((until-Date.now())/1000))+" seconds remaining";}if(reconnectUntil&&Date.now()>=reconnectUntil){clearTimeout(retryT);if($("reconnectClock")&&!V?.pause)render()}let el=$("countdown");if(el)el.textContent=V?.deadline?"Turn time: "+Math.max(0,Math.ceil((V.deadline-Date.now())/1000))+"s":""},250);
+setInterval(()=>{let nc=$("networkClock");if(nc)nc.textContent=Math.max(0,Math.ceil((networkEnd-Date.now())/1000))+" seconds remaining";if(host&&G?.pause&&Date.now()>=G.pause.until){if(G.players.filter(p=>!p.offline).length<2){resolveOffline("endOffline");push()}else if(!G.pause.expired){G.pause.expired=true;push()}}let clock=$("reconnectClock");if(clock){let until=reconnectUntil||V?.pause?.until;clock.textContent=Math.max(0,Math.ceil((until-Date.now())/1000))+" seconds remaining";}if(reconnectUntil&&Date.now()>=reconnectUntil){clearTimeout(retryT);if($("reconnectClock")&&!V?.pause)render()}let el=$("countdown");if(el)el.textContent=V?.deadline?"Turn time: "+Math.max(0,Math.ceil((V.deadline-Date.now())/1000))+"s":""},250);
 render();
